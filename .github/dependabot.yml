@@ -1,8 +1,20 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
+    directory: "/src"
+    schedule:
+      interval: "weekly"
+      time: "11:00" # Shortly after MS Patch Tuesday releases at 10:00
+      day: "tuesday"
+      timezone: "America/Los_Angeles"
+    cooldown:
+      exclude:            # skip the default 3-day wait for these
+        - "Microsoft.*"
+        - "System.*"
+
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "14:30"
+      interval: "weekly"
+      time: "18:30"
       timezone: "Europe/London"
